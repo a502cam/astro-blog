@@ -1,0 +1,20 @@
+[
+  {
+    "category": "local",
+    "source": "أخبار محلية",
+    "title": "عنوان خبر محلي تجريبي",
+    "url": "https://a502.cam"
+  },
+  {
+    "category": "world",
+    "source": "أخبار عالمية",
+    "title": "عنوان خبر عالمي تجريبي",
+    "url": "https://a502.cam"
+  },
+  {
+    "category": "tech",
+    "source": "تقنية",
+    "title": "عنوان خبر تقني تجريبي",
+    "url": "https://a502.cam"
+  }
+]
