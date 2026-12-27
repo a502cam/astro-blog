@@ -1,163 +1,337 @@
----
-import { getCollection } from "astro:content";
-import Layout from "@layouts/Layout.astro";
-import Header from "@components/Header.astro";
-import Footer from "@components/Footer.astro";
-import LinkButton from "@components/LinkButton.astro";
-import Hr from "@components/Hr.astro";
-import Card from "@components/Card";
-import Socials from "@components/Socials.astro";
-import getSortedPosts from "@utils/getSortedPosts";
-import { SOCIALS } from "@config";
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة a502 | خدمات، أخبار، أدوات خصوصية وألعاب تعليمية</title>
+  <meta name="description" content="بوابة عربية سريعة ومجانية تضم حالة الطقس، مواقيت الصلاة، تحويل الصور وملفات PDF محلياً داخل المتصفح، أخبار، وألعاب تعليمية إسلامية للأطفال." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="بوابة a502 | أدوات مجانية وخدمات يومية" />
+  <meta property="og:description" content="خدمات يومية وأدوات ملفات تعمل 100% في متصفحك بدون رفع بياناتك لأي سيرفر." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0f172a" />
 
-const posts = await getCollection("blog");
+  <!-- خط عربي واضح وسريع -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
-const sortedPosts = getSortedPosts(posts);
-const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
-const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Cairo', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
 
-const socialCount = SOCIALS.filter(social => social.active).length;
----
+  <!-- مكتبات تحويل الملفات محلياً 100% داخل المتصفح -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
-<Layout>
-  <Header />
-  <main id="main-content">
-    <section id="hero">
-      <h1>Mingalaba</h1>
-      <a
-        target="_blank"
-        href="/rss.xml"
-        class="rss-link"
-        aria-label="rss feed"
-        title="RSS Feed"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" class="rss-icon"
-          ><path
-            d="M19 20.001C19 11.729 12.271 5 4 5v2c7.168 0 13 5.832 13 13.001h2z"
-          ></path><path
-            d="M12 20.001h2C14 14.486 9.514 10 4 10v2c4.411 0 8 3.589 8 8.001z"
-          ></path><circle cx="6" cy="18" r="2"></circle>
-        </svg>
-        <span class="sr-only">RSS Feed</span>
+  <style>
+    body { font-family: 'Cairo', sans-serif; }
+    .card-flip { transition: transform 0.25s ease; }
+    .card-flip:active { transform: scale(0.95); }
+    .tab-active { background-color: #0284c7; color: #fff; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- الشريط العلوي -->
+  <header class="sticky top-0 z-40 backdrop-blur bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2 font-extrabold text-xl text-sky-700 dark:text-sky-400">
+        <span class="w-9 h-9 rounded-xl bg-sky-600 text-white flex items-center justify-center shadow">A</span>
+        <span>بوابة a502</span>
       </a>
 
-      <p>
-        AstroPaper is a minimal, responsive, accessible and SEO-friendly Astro
-        blog theme. This theme follows best practices and provides accessibility
-        out of the box. Light and dark mode are supported by default. Moreover,
-        additional color schemes can also be configured.
-      </p>
-      <p>
-        Read the blog posts or check
-        <LinkButton
-          className="underline decoration-dashed underline-offset-4 hover:text-skin-accent"
-          href="https://github.com/satnaing/astro-paper#readme"
-        >
-          README
-        </LinkButton> for more info.
-      </p>
-      {
-        // only display if at least one social link is enabled
-        socialCount > 0 && (
-          <div class="social-wrapper">
-            <div class="social-links">Social Links:</div>
-            <Socials />
+      <nav class="hidden md:flex items-center gap-5 text-sm font-semibold">
+        <a href="#tools" class="hover:text-sky-600 dark:hover:text-sky-400">الأدوات</a>
+        <a href="#news" class="hover:text-sky-600 dark:hover:text-sky-400">الأخبار</a>
+        <a href="#kids" class="hover:text-sky-600 dark:hover:text-sky-400">الألعاب والمسابقات</a>
+        <a href="https://blog.a502.cam" target="_blank" rel="noopener" class="hover:text-sky-600 dark:hover:text-sky-400">المدونة</a>
+        <a href="https://play.a502.cam" target="_blank" rel="noopener" class="hover:text-sky-600 dark:hover:text-sky-400">بوابة الألعاب</a>
+        <a href="https://dna.a502.cam" target="_blank" rel="noopener" class="hover:text-sky-600 dark:hover:text-sky-400">الجينات والأنساب</a>
+        <a href="https://mail.a502.cam" target="_blank" rel="noopener" class="hover:text-sky-600 dark:hover:text-sky-400">البريد</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" type="button" aria-label="تبديل الوضع الليلي"
+          class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">
+          🌙 ليلي
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 py-6 space-y-8 flex-1 w-full">
+
+    <!-- القسم الترحيبي وروابط الدومينات الفرعية -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="lg:col-span-2 rounded-3xl bg-gradient-to-l from-sky-700 to-indigo-800 text-white p-6 md:p-8 shadow-lg flex flex-col justify-between">
+        <div>
+          <span class="inline-block text-xs font-bold bg-white/15 px-3 py-1 rounded-full mb-3">
+            🔒 خصوصية كاملة: جميع أدوات الملفات تعمل داخل متصفحك بدون رفع لأي خادم
+          </span>
+          <h1 class="text-2xl md:text-4xl font-extrabold leading-tight mb-3">
+            مركز الخدمات والأدوات اليومية
+          </h1>
+          <p class="text-sky-100 text-sm md:text-base max-w-2xl">
+            كل ما تحتاجه في مكان واحد: حالة الطقس، مواقيت الصلاة، تحويل الصور وملفات PDF، أخبار متجددة، وألعاب ومسابقات إسلامية تعليمية للأطفال.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mt-6">
+          <a href="https://blog.a502.cam" target="_blank" rel="noopener" class="bg-white/15 hover:bg-white/25 px-4 py-2 rounded-xl text-sm font-bold">📝 المدونة</a>
+          <a href="https://play.a502.cam" target="_blank" rel="noopener" class="bg-white/15 hover:bg-white/25 px-4 py-2 rounded-xl text-sm font-bold">🎮 الألعاب</a>
+          <a href="https://dna.a502.cam" target="_blank" rel="noopener" class="bg-white/15 hover:bg-white/25 px-4 py-2 rounded-xl text-sm font-bold">🧬 الأنساب</a>
+          <a href="https://mail.a502.cam" target="_blank" rel="noopener" class="bg-white/15 hover:bg-white/25 px-4 py-2 rounded-xl text-sm font-bold">✉️ البريد</a>
+        </div>
+      </div>
+
+      <!-- ويدجت الطقس والصلاة -->
+      <div class="space-y-4">
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="font-bold text-base">🌤️ حالة الطقس</h2>
+            <select id="citySelect" class="text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1 font-semibold">
+              <option value="26.0840,43.9935,Unaizah,عنيزة">عنيزة</option>
+              <option value="24.7136,46.6753,Riyadh,الرياض">الرياض</option>
+              <option value="26.3592,43.9818,Buraydah,بريدة">بريدة</option>
+              <option value="21.3891,39.8579,Makkah,مكة">مكة المكرمة</option>
+              <option value="24.5247,39.5692,Madinah,المدينة">المدينة المنورة</option>
+              <option value="21.4858,39.1925,Jeddah,جدة">جدة</option>
+              <option value="26.4207,50.0888,Dammam,الدمام">الدمام</option>
+            </select>
           </div>
-        )
-      }
+          <div id="weatherBox" class="flex items-center justify-between">
+            <div>
+              <p id="weatherTemp" class="text-3xl font-extrabold text-sky-600 dark:text-sky-400">--°C</p>
+              <p id="weatherDesc" class="text-xs text-slate-500 dark:text-slate-400">جاري التحديث...</p>
+            </div>
+            <div class="text-left text-xs text-slate-600 dark:text-slate-300 space-y-1">
+              <p>الرياح: <span id="weatherWind">--</span> كم/س</p>
+              <p>الرطوبة: <span id="weatherHum">--</span>%</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-bold text-base">🕌 مواقيت الصلاة</h2>
+            <span id="prayerDate" class="text-[11px] text-slate-500 dark:text-slate-400">أم القرى</span>
+          </div>
+          <div id="prayerGrid" class="grid grid-cols-5 gap-1.5 text-center text-xs">
+            <div class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800"><p class="text-slate-500">الفجر</p><p id="pFajr" class="font-bold">--:--</p></div>
+            <div class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800"><p class="text-slate-500">الظهر</p><p id="pDhuhr" class="font-bold">--:--</p></div>
+            <div class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800"><p class="text-slate-500">العصر</p><p id="pAsr" class="font-bold">--:--</p></div>
+            <div class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800"><p class="text-slate-500">المغرب</p><p id="pMaghrib" class="font-bold">--:--</p></div>
+            <div class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800"><p class="text-slate-500">العشاء</p><p id="pIsha" class="font-bold">--:--</p></div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <Hr />
+    <!-- قسم أدوات تحويل الملفات المحلية -->
+    <section id="tools" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xl md:text-2xl font-extrabold">🛠️ أدوات تحويل الملفات (مجانية ومحلية 100%)</h2>
+        <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-950/60 px-3 py-1 rounded-full">
+          لا يتم إرسال أو حفظ أي ملف على الإنترنت
+        </span>
+      </div>
 
-    {
-      featuredPosts.length > 0 && (
-        <>
-          <section id="featured">
-            <h2>Featured</h2>
-            <ul>
-              {featuredPosts.map(({ data, slug }) => (
-                <Card
-                  href={`/posts/${slug}/`}
-                  frontmatter={data}
-                  secHeading={false}
-                />
-              ))}
-            </ul>
-          </section>
-          {recentPosts.length > 0 && <Hr />}
-        </>
-      )
-    }
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- تحويل الصور إلى PDF -->
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-lg mb-1">🖼️ تحويل الصور إلى ملف PDF</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">اختر صورة أو عدة صور (JPG / PNG / WebP) لدمجها في ملف PDF واحد وتحميله فوراً.</p>
+            <input id="imagesInput" type="file" accept="image/*" multiple
+              class="block w-full text-sm file:ml-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-bold file:bg-sky-50 file:text-sky-700 hover:file:bg-sky-100 dark:file:bg-slate-800 dark:file:text-sky-300" />
+          </div>
+          <div class="mt-4 flex items-center gap-3">
+            <button id="convertImagesBtn" type="button"
+              class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm">
+              تحويل وتحميل PDF
+            </button>
+            <span id="imgStatus" class="text-xs text-slate-500"></span>
+          </div>
+        </div>
 
-    {
-      recentPosts.length > 0 && (
-        <section id="recent-posts">
-          <h2>Recent Posts</h2>
-          <ul>
-            {recentPosts.map(
-              ({ data, slug }, index) =>
-                index < 4 && (
-                  <Card
-                    href={`/posts/${slug}/`}
-                    frontmatter={data}
-                    secHeading={false}
-                  />
-                )
-            )}
-          </ul>
-        </section>
-      )
-    }
+        <!-- تحويل PDF إلى صور -->
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-lg mb-1">📄 تحويل ملف PDF إلى صور (PNG)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">ارفع ملف PDF لتحويل صفحاته إلى صور عالية الوضوح يمكنك حفظها مباشرة.</p>
+            <input id="pdfInput" type="file" accept="application/pdf"
+              class="block w-full text-sm file:ml-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-bold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 dark:file:bg-slate-800 dark:file:text-indigo-300" />
+          </div>
+          <div class="mt-4 flex items-center gap-3">
+            <button id="convertPdfBtn" type="button"
+              class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">
+              استخراج الصفحات كصور
+            </button>
+            <span id="pdfStatus" class="text-xs text-slate-500"></span>
+          </div>
+          <div id="pdfPreview" class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-4"></div>
+        </div>
+      </div>
+    </section>
 
-    <div class="all-posts-btn-wrapper">
-      <LinkButton href="/posts/">
-        All Posts
-        <svg xmlns="http://www.w3.org/2000/svg"
-          ><path
-            d="m11.293 17.293 1.414 1.414L19.414 12l-6.707-6.707-1.414 1.414L15.586 11H6v2h9.586z"
-          ></path>
-        </svg>
-      </LinkButton>
-    </div>
+    <!-- قسم الأخبار (RSS عبر news.json) -->
+    <section id="news" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xl md:text-2xl font-extrabold">📰 آخر الأخبار (تغذية RSS)</h2>
+        <div class="flex gap-1.5 text-xs font-bold">
+          <button type="button" data-cat="all" class="news-tab tab-active px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800">الكل</button>
+          <button type="button" data-cat="local" class="news-tab px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800">محلية</button>
+          <button type="button" data-cat="world" class="news-tab px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800">عالمية</button>
+          <button type="button" data-cat="tech" class="news-tab px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800">تقنية</button>
+        </div>
+      </div>
+      <div id="newsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- قسم الألعاب والمنصة التعليمية الإسلامية للأطفال (7 - 10 سنوات) -->
+    <section id="kids" class="rounded-3xl bg-gradient-to-br from-amber-50 to-emerald-50 dark:from-slate-900 dark:to-slate-900 border border-amber-200 dark:border-slate-800 p-6 md:p-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl md:text-2xl font-extrabold text-emerald-800 dark:text-emerald-400">
+            🌟 ركن الأطفال: الألعاب والمسابقات الإسلامية (7 – 10 سنوات)
+          </h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400">
+            العَب وتعلّم: قوِّ ذاكرتك، رتّب خطوات الوضوء، واختبر معلوماتك في الصلاة وأركان الإسلام.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 bg-white dark:bg-slate-800 px-4 py-2 rounded-2xl border border-amber-200 dark:border-slate-700 font-bold text-sm">
+          ⭐ نقاطك: <span id="kidsScore" class="text-amber-600 dark:text-amber-400 text-lg">0</span>
+        </div>
+      </div>
+
+      <!-- أزرار التبديل بين الألعاب -->
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-game="memory" class="game-tab tab-active px-4 py-2 rounded-xl text-sm font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">🧠 لعبة تقوية الذاكرة</button>
+        <button type="button" data-game="wudu" class="game-tab px-4 py-2 rounded-xl text-sm font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">💧 رتّب خطوات الوضوء</button>
+        <button type="button" data-game="quiz" class="game-tab px-4 py-2 rounded-xl text-sm font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">🕌 مسابقة الصلاة والإسلام</button>
+      </div>
+
+      <!-- 1. لعبة الذاكرة -->
+      <div id="game-memory" class="game-panel space-y-4">
+        <div class="flex items-center justify-between text-sm font-bold">
+          <span>المحاولات: <span id="memMoves">0</span></span>
+          <button id="memReset" type="button" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white text-xs">إعادة اللعب</button>
+        </div>
+        <div id="memoryBoard" class="grid grid-cols-4 gap-3 max-w-md mx-auto"></div>
+      </div>
+
+      <!-- 2. لعبة ترتيب خطوات الوضوء -->
+      <div id="game-wudu" class="game-panel hidden space-y-4">
+        <p class="text-sm font-bold">اضغط على خطوات الوضوء بالترتيب الصحيح من البداية حتى النهاية:</p>
+        <div id="wuduChosen" class="flex flex-wrap gap-2 min-h-[44px] p-3 rounded-2xl bg-white dark:bg-slate-800 border border-dashed border-emerald-400"></div>
+        <div id="wuduPool" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
+        <div class="flex items-center gap-3">
+          <button id="wuduReset" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold">إعادة الترتيب</button>
+          <span id="wuduMsg" class="text-sm font-bold"></span>
+        </div>
+      </div>
+
+      <!-- 3. مسابقة الصلاة والدين الإسلامي -->
+      <div id="game-quiz" class="game-panel hidden max-w-2xl mx-auto bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 space-y-4">
+        <div class="flex justify-between text-xs font-bold text-slate-500">
+          <span id="quizProgress">سؤال 1 من 5</span>
+          <span>أجب لتحصل على نجوم!</span>
+        </div>
+        <h3 id="quizQuestion" class="text-lg font-extrabold"></h3>
+        <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        <p id="quizFeedback" class="text-sm font-bold min-h-[24px]"></p>
+        <button id="quizNext" type="button" class="hidden px-4 py-2 rounded-xl bg-sky-600 text-white text-sm font-bold">السؤال التالي ⬅</button>
+      </div>
+    </section>
+
   </main>
 
-  <Footer />
-</Layout>
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+    <p>© 2026 بوابة a502 — جميع الأدوات تعمل محلياً في المتصفح لحماية خصوصيتك. مستضافة على GitHub Pages.</p>
+  </footer>
 
-<style>
-  /* ===== Hero Section ===== */
-  #hero {
-    @apply pb-6 pt-8;
-  }
-  #hero h1 {
-    @apply my-4 inline-block text-3xl font-bold sm:my-8 sm:text-5xl;
-  }
-  #hero .rss-link {
-    @apply mb-6;
-  }
-  #hero .rss-icon {
-    @apply mb-2 h-6 w-6 scale-110 fill-skin-accent sm:mb-3 sm:scale-125;
-  }
-  #hero p {
-    @apply my-2;
-  }
-  .social-wrapper {
-    @apply mt-4 flex flex-col sm:flex-row sm:items-center;
-  }
-  .social-links {
-    @apply mb-1 mr-2 whitespace-nowrap sm:mb-0;
-  }
+  <script>
+    // ========= 1. الوضع الليلي والنهاري =========
+    const themeToggle = document.getElementById('themeToggle');
+    if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+    function updateThemeBtn() {
+      themeToggle.textContent = document.documentElement.classList.contains('dark') ? '☀️ نهاري' : '🌙 ليلي';
+    }
+    updateThemeBtn();
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+      updateThemeBtn();
+    });
 
-  /* ===== Featured & Recent Posts Sections ===== */
-  #featured,
-  #recent-posts {
-    @apply pb-6 pt-12;
-  }
-  #featured h2,
-  #recent-posts h2 {
-    @apply text-2xl font-semibold tracking-wide;
-  }
-  .all-posts-btn-wrapper {
-    @apply my-8 text-center;
-  }
-</style>
+    // ========= 2. الطقس ومواقيت الصلاة =========
+    const citySelect = document.getElementById('citySelect');
+    const savedCity = localStorage.getItem('selectedCity');
+    if (savedCity) citySelect.value = savedCity;
+
+    async function loadWeatherAndPrayer() {
+      const [lat, lon, cityEn] = citySelect.value.split(',');
+      localStorage.setItem('selectedCity', citySelect.value);
+
+      // الطقس من Open-Meteo (مجاني بدون مفتاح)
+      try {
+        const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&timezone=auto`);
+        const wData = await wRes.json();
+        document.getElementById('weatherTemp').textContent = `${Math.round(wData.current.temperature_2m)}°C`;
+        document.getElementById('weatherWind').textContent = wData.current.wind_speed_10m;
+        document.getElementById('weatherHum').textContent = wData.current.relative_humidity_2m;
+        const code = wData.current.weather_code;
+        document.getElementById('weatherDesc').textContent = code === 0 ? 'سماء صافية' : code < 4 ? 'غائم جزئياً' : code < 60 ? 'ضباب / أتربة' : 'احتمال أمطار';
+      } catch {
+        document.getElementById('weatherDesc').textContent = 'تعذر جلب الطقس حالياً';
+      }
+
+      // مواقيت الصلاة من Aladhan API (تقويم أم القرى - method=4)
+      try {
+        const pRes = await fetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=4`);
+        const pData = await pRes.json();
+        const t = pData.data.timings;
+        document.getElementById('pFajr').textContent = t.Fajr;
+        document.getElementById('pDhuhr').textContent = t.Dhuhr;
+        document.getElementById('pAsr').textContent = t.Asr;
+        document.getElementById('pMaghrib').textContent = t.Maghrib;
+        document.getElementById('pIsha').textContent = t.Isha;
+        document.getElementById('prayerDate').textContent = pData.data.date.hijri.date + ' هـ';
+      } catch {
+        document.getElementById('prayerDate').textContent = 'تعذر التحديث';
+      }
+    }
+    citySelect.addEventListener('change', loadWeatherAndPrayer);
+    loadWeatherAndPrayer();
+
+    // ========= 3. تحويل الصور إلى PDF محلياً =========
+    document.getElementById('convertImagesBtn').addEventListener('click', async () => {
+      const files = document.getElementById('imagesInput').files;
+      const status = document.getElementById('imgStatus');
+      if (!files.length) { status.textContent = 'اختر صورة واحدة على الأقل.'; return; }
+      status.textContent = 'جاري التحويل...';
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF();
+      for (let i = 0; i < files.length; i++) {
+        const dataUrl = await new Promise(res => {
+          const reader = new FileReader();
+          reader.onload = e => res(e.target.result);
+          reader.readAsDataURL(files[i]);
+        });
+        const img = await new Promise(res => {
+          const el = new Image();
+          el.onload = () => res(el);
+          el.src = dataUrl;
+        });
+        const pageW = pdf.internal.pageSize.getWidth();
+        const pageH 
