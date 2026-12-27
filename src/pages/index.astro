@@ -1,3 +1,7 @@
+---
+// src/pages/index.astro
+---
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -10,15 +14,14 @@
   <meta property="og:description" content="خدمات يومية وأدوات ملفات تعمل 100% في متصفحك بدون رفع بياناتك لأي سيرفر." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-  <!-- خط عربي واضح وسريع -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
+  <script is:inline src="https://cdn.tailwindcss.com"></script>
+  <script is:inline>
     tailwind.config = {
       darkMode: 'class',
       theme: {
@@ -29,20 +32,18 @@
     };
   </script>
 
-  <!-- مكتبات تحويل الملفات محلياً 100% داخل المتصفح -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
   <style>
     body { font-family: 'Cairo', sans-serif; }
     .card-flip { transition: transform 0.25s ease; }
     .card-flip:active { transform: scale(0.95); }
-    .tab-active { background-color: #0284c7; color: #fff; }
+    .tab-active { background-color: #0284c7 !important; color: #fff !important; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
-  <!-- الشريط العلوي -->
   <header class="sticky top-0 z-40 backdrop-blur bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
       <a href="#top" class="flex items-center gap-2 font-extrabold text-xl text-sky-700 dark:text-sky-400">
@@ -54,24 +55,22 @@
         <a href="#tools" class="hover:text-sky-600 dark:hover:text-sky-400">الأدوات</a>
         <a href="#news" class="hover:text-sky-600 dark:hover:text-sky-400">الأخبار</a>
         <a href="#kids" class="hover:text-sky-600 dark:hover:text-sky-400">الألعاب والمسابقات</a>
-        <a href="https://blog.a502.cam" target="_blank" rel="noopener" class="hover:text-sky-600 dark:hover:text-sky-400">المدونة</a>
+        <a href="/posts" class="hover:text-sky-600 dark:hover:text-sky-400">المقالات</a>
+        <a href="/search" class="hover:text-sky-600 dark:hover:text-sky-400">البحث</a>
         <a href="https://play.a502.cam" target="_blank" rel="noopener" class="hover:text-sky-600 dark:hover:text-sky-400">بوابة الألعاب</a>
         <a href="https://dna.a502.cam" target="_blank" rel="noopener" class="hover:text-sky-600 dark:hover:text-sky-400">الجينات والأنساب</a>
         <a href="https://mail.a502.cam" target="_blank" rel="noopener" class="hover:text-sky-600 dark:hover:text-sky-400">البريد</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <button id="themeToggle" type="button" aria-label="تبديل الوضع الليلي"
-          class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">
-          🌙 ليلي
-        </button>
-      </div>
+      <button id="themeToggle" type="button" aria-label="تبديل الوضع الليلي"
+        class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">
+        🌙 ليلي
+      </button>
     </div>
   </header>
 
   <main id="top" class="max-w-7xl mx-auto px-4 py-6 space-y-8 flex-1 w-full">
 
-    <!-- القسم الترحيبي وروابط الدومينات الفرعية -->
     <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
       <div class="lg:col-span-2 rounded-3xl bg-gradient-to-l from-sky-700 to-indigo-800 text-white p-6 md:p-8 shadow-lg flex flex-col justify-between">
         <div>
@@ -87,14 +86,13 @@
         </div>
 
         <div class="flex flex-wrap gap-2 mt-6">
-          <a href="https://blog.a502.cam" target="_blank" rel="noopener" class="bg-white/15 hover:bg-white/25 px-4 py-2 rounded-xl text-sm font-bold">📝 المدونة</a>
+          <a href="/posts" class="bg-white/15 hover:bg-white/25 px-4 py-2 rounded-xl text-sm font-bold">📝 المدونة</a>
           <a href="https://play.a502.cam" target="_blank" rel="noopener" class="bg-white/15 hover:bg-white/25 px-4 py-2 rounded-xl text-sm font-bold">🎮 الألعاب</a>
           <a href="https://dna.a502.cam" target="_blank" rel="noopener" class="bg-white/15 hover:bg-white/25 px-4 py-2 rounded-xl text-sm font-bold">🧬 الأنساب</a>
           <a href="https://mail.a502.cam" target="_blank" rel="noopener" class="bg-white/15 hover:bg-white/25 px-4 py-2 rounded-xl text-sm font-bold">✉️ البريد</a>
         </div>
       </div>
 
-      <!-- ويدجت الطقس والصلاة -->
       <div class="space-y-4">
         <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
           <div class="flex items-center justify-between mb-2">
@@ -109,7 +107,7 @@
               <option value="26.4207,50.0888,Dammam,الدمام">الدمام</option>
             </select>
           </div>
-          <div id="weatherBox" class="flex items-center justify-between">
+          <div class="flex items-center justify-between">
             <div>
               <p id="weatherTemp" class="text-3xl font-extrabold text-sky-600 dark:text-sky-400">--°C</p>
               <p id="weatherDesc" class="text-xs text-slate-500 dark:text-slate-400">جاري التحديث...</p>
@@ -126,7 +124,7 @@
             <h2 class="font-bold text-base">🕌 مواقيت الصلاة</h2>
             <span id="prayerDate" class="text-[11px] text-slate-500 dark:text-slate-400">أم القرى</span>
           </div>
-          <div id="prayerGrid" class="grid grid-cols-5 gap-1.5 text-center text-xs">
+          <div class="grid grid-cols-5 gap-1.5 text-center text-xs">
             <div class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800"><p class="text-slate-500">الفجر</p><p id="pFajr" class="font-bold">--:--</p></div>
             <div class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800"><p class="text-slate-500">الظهر</p><p id="pDhuhr" class="font-bold">--:--</p></div>
             <div class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800"><p class="text-slate-500">العصر</p><p id="pAsr" class="font-bold">--:--</p></div>
@@ -137,7 +135,6 @@
       </div>
     </section>
 
-    <!-- قسم أدوات تحويل الملفات المحلية -->
     <section id="tools" class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-xl md:text-2xl font-extrabold">🛠️ أدوات تحويل الملفات (مجانية ومحلية 100%)</h2>
@@ -147,24 +144,21 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- تحويل الصور إلى PDF -->
         <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between">
           <div>
             <h3 class="font-bold text-lg mb-1">🖼️ تحويل الصور إلى ملف PDF</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">اختر صورة أو عدة صور (JPG / PNG / WebP) لدمجها في ملف PDF واحد وتحميله فوراً.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">اختر صورة أو عدة صور لدمجها في ملف PDF واحد وتحميله فوراً.</p>
             <input id="imagesInput" type="file" accept="image/*" multiple
               class="block w-full text-sm file:ml-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-bold file:bg-sky-50 file:text-sky-700 hover:file:bg-sky-100 dark:file:bg-slate-800 dark:file:text-sky-300" />
           </div>
           <div class="mt-4 flex items-center gap-3">
-            <button id="convertImagesBtn" type="button"
-              class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm">
+            <button id="convertImagesBtn" type="button" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm">
               تحويل وتحميل PDF
             </button>
             <span id="imgStatus" class="text-xs text-slate-500"></span>
           </div>
         </div>
 
-        <!-- تحويل PDF إلى صور -->
         <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between">
           <div>
             <h3 class="font-bold text-lg mb-1">📄 تحويل ملف PDF إلى صور (PNG)</h3>
@@ -173,8 +167,7 @@
               class="block w-full text-sm file:ml-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-bold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 dark:file:bg-slate-800 dark:file:text-indigo-300" />
           </div>
           <div class="mt-4 flex items-center gap-3">
-            <button id="convertPdfBtn" type="button"
-              class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">
+            <button id="convertPdfBtn" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">
               استخراج الصفحات كصور
             </button>
             <span id="pdfStatus" class="text-xs text-slate-500"></span>
@@ -184,7 +177,6 @@
       </div>
     </section>
 
-    <!-- قسم الأخبار (RSS عبر news.json) -->
     <section id="news" class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-xl md:text-2xl font-extrabold">📰 آخر الأخبار (تغذية RSS)</h2>
@@ -198,7 +190,6 @@
       <div id="newsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- قسم الألعاب والمنصة التعليمية الإسلامية للأطفال (7 - 10 سنوات) -->
     <section id="kids" class="rounded-3xl bg-gradient-to-br from-amber-50 to-emerald-50 dark:from-slate-900 dark:to-slate-900 border border-amber-200 dark:border-slate-800 p-6 md:p-8 space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -214,14 +205,12 @@
         </div>
       </div>
 
-      <!-- أزرار التبديل بين الألعاب -->
       <div class="flex flex-wrap gap-2">
         <button type="button" data-game="memory" class="game-tab tab-active px-4 py-2 rounded-xl text-sm font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">🧠 لعبة تقوية الذاكرة</button>
         <button type="button" data-game="wudu" class="game-tab px-4 py-2 rounded-xl text-sm font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">💧 رتّب خطوات الوضوء</button>
         <button type="button" data-game="quiz" class="game-tab px-4 py-2 rounded-xl text-sm font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">🕌 مسابقة الصلاة والإسلام</button>
       </div>
 
-      <!-- 1. لعبة الذاكرة -->
       <div id="game-memory" class="game-panel space-y-4">
         <div class="flex items-center justify-between text-sm font-bold">
           <span>المحاولات: <span id="memMoves">0</span></span>
@@ -230,7 +219,6 @@
         <div id="memoryBoard" class="grid grid-cols-4 gap-3 max-w-md mx-auto"></div>
       </div>
 
-      <!-- 2. لعبة ترتيب خطوات الوضوء -->
       <div id="game-wudu" class="game-panel hidden space-y-4">
         <p class="text-sm font-bold">اضغط على خطوات الوضوء بالترتيب الصحيح من البداية حتى النهاية:</p>
         <div id="wuduChosen" class="flex flex-wrap gap-2 min-h-[44px] p-3 rounded-2xl bg-white dark:bg-slate-800 border border-dashed border-emerald-400"></div>
@@ -241,7 +229,6 @@
         </div>
       </div>
 
-      <!-- 3. مسابقة الصلاة والدين الإسلامي -->
       <div id="game-quiz" class="game-panel hidden max-w-2xl mx-auto bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 space-y-4">
         <div class="flex justify-between text-xs font-bold text-slate-500">
           <span id="quizProgress">سؤال 1 من 5</span>
@@ -260,8 +247,7 @@
     <p>© 2026 بوابة a502 — جميع الأدوات تعمل محلياً في المتصفح لحماية خصوصيتك. مستضافة على GitHub Pages.</p>
   </footer>
 
-  <script>
-    // ========= 1. الوضع الليلي والنهاري =========
+  <script is:inline>
     const themeToggle = document.getElementById('themeToggle');
     if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
     function updateThemeBtn() {
@@ -274,16 +260,14 @@
       updateThemeBtn();
     });
 
-    // ========= 2. الطقس ومواقيت الصلاة =========
     const citySelect = document.getElementById('citySelect');
     const savedCity = localStorage.getItem('selectedCity');
     if (savedCity) citySelect.value = savedCity;
 
     async function loadWeatherAndPrayer() {
-      const [lat, lon, cityEn] = citySelect.value.split(',');
+      const [lat, lon] = citySelect.value.split(',');
       localStorage.setItem('selectedCity', citySelect.value);
 
-      // الطقس من Open-Meteo (مجاني بدون مفتاح)
       try {
         const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&timezone=auto`);
         const wData = await wRes.json();
@@ -296,7 +280,6 @@
         document.getElementById('weatherDesc').textContent = 'تعذر جلب الطقس حالياً';
       }
 
-      // مواقيت الصلاة من Aladhan API (تقويم أم القرى - method=4)
       try {
         const pRes = await fetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=4`);
         const pData = await pRes.json();
@@ -314,7 +297,6 @@
     citySelect.addEventListener('change', loadWeatherAndPrayer);
     loadWeatherAndPrayer();
 
-    // ========= 3. تحويل الصور إلى PDF محلياً =========
     document.getElementById('convertImagesBtn').addEventListener('click', async () => {
       const files = document.getElementById('imagesInput').files;
       const status = document.getElementById('imgStatus');
@@ -334,4 +316,227 @@
           el.src = dataUrl;
         });
         const pageW = pdf.internal.pageSize.getWidth();
-        const pageH 
+        const pageH = (img.height * pageW) / img.width;
+        if (i > 0) pdf.addPage();
+        pdf.addImage(dataUrl, files[i].type.includes('png') ? 'PNG' : 'JPEG', 0, 0, pageW, Math.min(pageH, 297));
+      }
+      pdf.save('a502-images.pdf');
+      status.textContent = 'تم التحميل بنجاح ✓';
+    });
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    document.getElementById('convertPdfBtn').addEventListener('click', async () => {
+      const file = document.getElementById('pdfInput').files[0];
+      const status = document.getElementById('pdfStatus');
+      const preview = document.getElementById('pdfPreview');
+      preview.innerHTML = '';
+      if (!file) { status.textContent = 'اختر ملف PDF أولاً.'; return; }
+      status.textContent = 'جاري استخراج الصفحات...';
+      const arrayBuf = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: arrayBuf }).promise;
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const page = await pdf.getPage(p);
+        const viewport = page.getViewport({ scale: 1.5 });
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+        const imgUrl = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.href = imgUrl;
+        link.download = `page-${p}.png`;
+        link.className = 'block rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 text-center bg-slate-50 dark:bg-slate-800 p-1';
+        link.innerHTML = `<img src="${imgUrl}" class="w-full rounded-lg mb-1" /><span class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">تحميل صفحة ${p}</span>`;
+        preview.appendChild(link);
+      }
+      status.textContent = `تم استخراج ${pdf.numPages} صفحة ✓`;
+    });
+
+    const fallbackNews = [
+      { category: 'local', source: 'محليات', title: 'اربط ملف news.json عبر GitHub Actions لجلب الأخبار المحلية تلقائياً', url: '#news' },
+      { category: 'world', source: 'عالمية', title: 'يمكنك إضافة أي خلاصة RSS عالمية وتحويلها إلى JSON مجاناً كل ساعة', url: '#news' },
+      { category: 'tech', source: 'تقنية', title: 'أدوات الويب التي تعمل داخل المتصفح (Client-Side) تحمي خصوصية المستخدمين', url: '#news' }
+    ];
+    let allNews = fallbackNews;
+
+    function renderNews(cat = 'all') {
+      const box = document.getElementById('newsContainer');
+      const items = cat === 'all' ? allNews : allNews.filter(n => n.category === cat);
+      box.innerHTML = items.map(n => `
+        <a href="${n.url}" target="_blank" rel="noopener" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 hover:border-sky-500 transition flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-bold text-sky-600 dark:text-sky-400">${n.source}</span>
+            <h3 class="font-bold text-sm mt-1 leading-relaxed">${n.title}</h3>
+          </div>
+          <span class="text-[11px] text-slate-400 mt-3">قراءة المزيد ⬅</span>
+        </a>
+      `).join('');
+    }
+    document.querySelectorAll('.news-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.news-tab').forEach(b => b.classList.remove('tab-active'));
+        btn.classList.add('tab-active');
+        renderNews(btn.dataset.cat);
+      });
+    });
+    fetch('./news.json')
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(data => { if (Array.isArray(data) && data.length) allNews = data; renderNews(); })
+      .catch(() => renderNews());
+
+    let score = Number(localStorage.getItem('kidsScore') || 0);
+    const scoreEl = document.getElementById('kidsScore');
+    scoreEl.textContent = score;
+    function addPoints(p) {
+      score += p;
+      scoreEl.textContent = score;
+      localStorage.setItem('kidsScore', score);
+    }
+
+    document.querySelectorAll('.game-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.game-tab').forEach(b => b.classList.remove('tab-active'));
+        btn.classList.add('tab-active');
+        document.querySelectorAll('.game-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`game-${btn.dataset.game}`).classList.remove('hidden');
+      });
+    });
+
+    const memIcons = ['🕌', '🌙', '⭐', '📖', '🐪', '🌴', '💧', '🤲'];
+    let memFirst = null, memLock = false, memMoves = 0;
+    function initMemory() {
+      memMoves = 0; memFirst = null; memLock = false;
+      document.getElementById('memMoves').textContent = '0';
+      const cards = [...memIcons, ...memIcons].sort(() => Math.random() - 0.5);
+      const board = document.getElementById('memoryBoard');
+      board.innerHTML = '';
+      cards.forEach((icon) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'card-flip h-20 rounded-2xl bg-sky-600 text-white text-3xl font-bold flex items-center justify-center shadow';
+        card.dataset.icon = icon;
+        card.textContent = '؟';
+        card.addEventListener('click', () => {
+          if (memLock || card.dataset.open === '1') return;
+          card.textContent = icon;
+          card.classList.replace('bg-sky-600', 'bg-white');
+          card.classList.add('text-slate-900', 'border', 'border-sky-300');
+          card.dataset.open = '1';
+          if (!memFirst) { memFirst = card; return; }
+          memMoves++;
+          document.getElementById('memMoves').textContent = memMoves;
+          if (memFirst.dataset.icon === card.dataset.icon) {
+            addPoints(10);
+            memFirst = null;
+          } else {
+            memLock = true;
+            setTimeout(() => {
+              [memFirst, card].forEach(c => {
+                c.textContent = '؟';
+                c.dataset.open = '0';
+                c.classList.replace('bg-white', 'bg-sky-600');
+                c.classList.remove('text-slate-900', 'border', 'border-sky-300');
+              });
+              memFirst = null;
+              memLock = false;
+            }, 650);
+          }
+        });
+        board.appendChild(card);
+      });
+    }
+    document.getElementById('memReset').addEventListener('click', initMemory);
+    initMemory();
+
+    const wuduSteps = [
+      'النية والتسمية',
+      'غسل الكفين 3 مرات',
+      'المضمضة 3 مرات',
+      'الاستنشاق 3 مرات',
+      'غسل الوجه 3 مرات',
+      'غسل اليدين للمرفقين',
+      'مسح الرأس والأذنين',
+      'غسل القدمين للكعبين'
+    ];
+    let wuduIndex = 0;
+    function initWudu() {
+      wuduIndex = 0;
+      document.getElementById('wuduChosen').innerHTML = '';
+      document.getElementById('wuduMsg').textContent = '';
+      const pool = document.getElementById('wuduPool');
+      pool.innerHTML = '';
+      [...wuduSteps].sort(() => Math.random() - 0.5).forEach(step => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-bold hover:bg-emerald-50 dark:hover:bg-slate-700';
+        b.textContent = step;
+        b.addEventListener('click', () => {
+          if (step === wuduSteps[wuduIndex]) {
+            const tag = document.createElement('span');
+            tag.className = 'px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold';
+            tag.textContent = `${wuduIndex + 1}. ${step}`;
+            document.getElementById('wuduChosen').appendChild(tag);
+            b.remove();
+            wuduIndex++;
+            addPoints(5);
+            if (wuduIndex === wuduSteps.length) {
+              document.getElementById('wuduMsg').textContent = 'أحسنت يا بطل! رتبت الوضوء بشكل صحيح 🎉 (+20 نقطة)';
+              addPoints(20);
+            } else {
+              document.getElementById('wuduMsg').textContent = 'ممتاز! اختر الخطوة التالية 👍';
+            }
+          } else {
+            document.getElementById('wuduMsg').textContent = 'حاول مرة أخرى! هذه ليست الخطوة التالية.';
+          }
+        });
+        pool.appendChild(b);
+      });
+    }
+    document.getElementById('wuduReset').addEventListener('click', initWudu);
+    initWudu();
+
+    const quizData = [
+      { q: 'كم عدد الصلوات المفروضة في اليوم والليلة؟', opts: ['3 صلوات', '5 صلوات', '7 صلوات', '4 صلوات'], a: 1 },
+      { q: 'كم عدد ركعات صلاة الفجر؟', opts: ['ركعتان', '3 ركعات', '4 ركعات', 'ركعة واحدة'], a: 0 },
+      { q: 'ماذا نقول عند الركوع في الصلاة؟', opts: ['سبحان ربي الأعلى', 'سبحان ربي العظيم', 'الله أكبر فقط', 'الحمد لله'], a: 1 },
+      { q: 'كم عدد ركعات صلاة المغرب؟', opts: ['ركعتان', '3 ركعات', '4 ركعات', '5 ركعات'], a: 1 },
+      { q: 'ما هو الركن الثاني من أركان الإسلام؟', opts: ['الصيام', 'الزكاة', 'إقام الصلاة', 'الحج'], a: 2 }
+    ];
+    let qIdx = 0;
+    function renderQuiz() {
+      const item = quizData[qIdx];
+      document.getElementById('quizProgress').textContent = `سؤال ${qIdx + 1} من ${quizData.length}`;
+      document.getElementById('quizQuestion').textContent = item.q;
+      document.getElementById('quizFeedback').textContent = '';
+      document.getElementById('quizNext').classList.add('hidden');
+      const box = document.getElementById('quizOptions');
+      box.innerHTML = '';
+      item.opts.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'p-3 rounded-xl border border-slate-300 dark:border-slate-700 font-bold text-sm hover:bg-sky-50 dark:hover:bg-slate-700';
+        b.textContent = opt;
+        b.addEventListener('click', () => {
+          Array.from(box.children).forEach(el => el.disabled = true);
+          if (i === item.a) {
+            b.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+            document.getElementById('quizFeedback').textContent = 'إجابة صحيحة! بارك الله فيك ⭐ (+10 نقاط)';
+            addPoints(10);
+          } else {
+            b.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
+            box.children[item.a].classList.add('bg-emerald-100', 'text-emerald-900');
+            document.getElementById('quizFeedback').textContent = 'إجابة غير صحيحة، لا بأس حاول في السؤال القادم!';
+          }
+          document.getElementById('quizNext').classList.remove('hidden');
+        });
+        box.appendChild(b);
+      });
+    }
+    document.getElementById('quizNext').addEventListener('click', () => {
+      qIdx = (qIdx + 1) % quizData.length;
+      renderQuiz();
+    });
+    renderQuiz();
+  </script>
+</body>
+</html>
